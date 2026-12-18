@@ -10,8 +10,7 @@ desktop.ini
 Qishan-media/
 *.mp4
 
-# 开发辅助目录与脚本不随仓库发布
+# 开发辅助目录不随仓库发布
 preview/
 tools/
 codex-skill/
-*.cmd

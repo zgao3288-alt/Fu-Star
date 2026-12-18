@@ -29,6 +29,7 @@ https://principal-manatee-d1das13f5b67a8-1564161094.tcloudbaseapp.com/
 ```
 .
 ├── index.html          # 入口页面
+├── 启动校园-独显.cmd    # Windows 双击启动（强制高性能独显，仅 Windows）
 ├── src/                # 脚本、样式、交互与模型逻辑
 │   ├── three.min.js    # Three.js 库（MIT）
 │   ├── qrcode.min.js   # 二维码库（MIT, Ryan Day），见 qrcode.LICENSE.txt
@@ -50,7 +51,13 @@ python -m http.server 8080
 # 然后访问 http://localhost:8080
 ```
 
-右下角可查看当前 WebGL 渲染器。若识别为核显、帧率偏低，可在 Windows 设置 → 系统 → 显示 → 图形里为浏览器指定高性能独立显卡；模型初始化、碰撞与人物调度仍依赖 CPU。
+方式三（仅 Windows，双显卡笔记本推荐）：双击仓库根目录的 `启动校园-独显.cmd`。脚本会依次查找 Chrome / Edge，以应用模式打开 `index.html`，并带上：
+
+- `--force-high-performance-gpu`：强制浏览器使用高性能 GPU；
+- `--use-angle=d3d11`：ANGLE 走 D3D11 后端；
+- 独立的浏览器用户数据目录，不干扰你日常浏览器的配置。
+
+右下角可查看当前 WebGL 渲染器。若识别为核显、帧率偏低，除上述脚本外，也可在 Windows 设置 → 系统 → 显示 → 图形里为浏览器手动指定高性能独立显卡。需要注意：模型初始化、碰撞检测与人物调度仍依赖 CPU；脚本只解决"浏览器被调度到核显"这一种情况，不降低场景本身的面数与贴图开销。
 
 ### 操作
 
