@@ -1,0 +1,69 @@
+/* Phone coordinates are always landscape. In portrait, the page turns with
+   the canvas. Native dialogs live in the top layer and turn separately. */
+html.phone {
+ overflow:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%;
+ --l:max(8px,env(safe-area-inset-left)); --r:max(8px,env(safe-area-inset-right));
+ --t:max(7px,env(safe-area-inset-top)); --b:max(9px,env(safe-area-inset-bottom));
+ --head-w:clamp(165px,calc(var(--scene-w)*.28),250px);
+ --room:calc(var(--scene-w) - var(--l) - var(--r));
+ --panel-y:calc(var(--t) + 85px);
+}
+html.sideways {
+ --l:max(8px,env(safe-area-inset-top)); --r:max(8px,env(safe-area-inset-bottom));
+ --t:max(7px,env(safe-area-inset-right)); --b:max(9px,env(safe-area-inset-left));
+}
+.phone body{width:var(--scene-w);height:var(--scene-h);position:fixed;top:0;left:0}
+.sideways body{transform-origin:0 0;transform:translateX(var(--scene-h)) rotate(90deg)}
+.phone dialog,.phone #welcome,.phone #viewer,.phone #gallery6,.phone #cinema8 {
+ max-width:calc(var(--room) - 12px);max-height:calc(var(--scene-h) - var(--t) - var(--b) - 12px);overflow:auto;padding:16px;
+}
+.sideways dialog{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
+.phone #welcome{width:min(548px,calc(var(--room) - 12px));border-radius:18px;padding:16px 22px}
+.phone #welcome .keyGuide{display:none}
+.phone #welcome img{float:left;width:46px;height:46px;margin:0 12px 7px 0}
+.phone #welcome h2{font-size:17px;margin:0}
+.phone #welcome p{font-size:13px;line-height:1.5;margin:5px 0 9px}
+.phone #welcome p:nth-of-type(2){clear:both}
+.phone #enterCampus{padding:10px;font-size:15px}
+.phone #gallery6,.phone #cinema8{width:var(--room)}
+.phone #film8,.phone #viewer #big{max-height:calc(var(--scene-h) - 125px)}
+.phone #head,.phone #nav{top:var(--t);border-radius:14px;box-sizing:border-box}
+.phone #head{left:var(--l);display:block;width:var(--head-w);height:auto;padding:6px 9px;z-index:49}
+.phone #head .logo{width:29px;height:29px}
+.phone #head .line{gap:6px}
+.phone #head .line button,.phone #head small,.phone #gpuInfo,.phone #lookLock,.phone #tips{display:none!important}
+.phone #head strong{font-size:14px;line-height:1.1}
+.phone #head strong span{display:block;font-size:10px;line-height:1.35}
+.phone #head .search{margin:4px 0 0;gap:4px;padding:2px 6px;align-items:center}
+.phone #head .search svg{width:15px;height:15px}
+.phone #query{width:0;min-width:0;font-size:13px;height:25px;padding:0}
+.phone #query:focus,.phone #tripSearch{font-size:16px}
+.phone #nav{right:var(--r);width:fit-content;max-width:calc(var(--room) - var(--head-w) - 8px);flex-direction:row;justify-content:flex-end;gap:0;padding:3px}
+.phone #nav button{font-size:12px;padding:7px 5px;line-height:18px;min-height:32px}
+.phone #nav #more{font-size:19px;padding:4px 9px}
+.phone #nav #layers{margin:0;padding:7px}
+.phone #perspective{padding:1px}
+.phone :is(#drawer,#journey,#life-menu,#detail,#list){max-height:calc(var(--scene-h) - var(--panel-y) - var(--b));overflow:auto;overscroll-behavior:contain}
+.phone :is(#drawer,#journey,#life-menu){top:var(--panel-y);width:min(350px,var(--room));right:var(--r);padding:12px}
+.phone #list{top:calc(var(--panel-y) - var(--t));position:absolute;left:0;width:min(320px,var(--room));margin:0;background:white;border-radius:12px}
+.phone #detail{top:auto;bottom:var(--b);left:var(--l);width:265px;padding:11px}
+.phone .onFoot #detail{left:calc(var(--l) + 108px);width:min(265px,calc(var(--room) - 200px))}
+.phone #photos{max-height:none}
+.phone #radar{display:block;bottom:var(--b);right:var(--r);padding:4px}
+.phone #map{width:68px;height:89px}
+.phone #joy{left:var(--l);bottom:var(--b);width:94px;height:94px}
+.phone #joy:not([hidden]){display:grid;grid-template-columns:1fr}
+.phone #joy i{width:36px;height:36px}
+.phone body:has(#drawer:not([hidden]),#journey:not([hidden]),#life-menu:not([hidden]),#list:not([hidden])) :is(#radar,#joy,#detail){visibility:hidden}
+.phone #ridePrompt,.phone #headingHint,.phone #journeyBar{max-width:var(--room);font-size:12px}
+.phone #headingHint{top:var(--t);padding:7px 14px}
+.phone #journeyBar:not([hidden]){bottom:var(--b);padding:4px 10px}
+.phone #journeyBar span{display:inline;margin-right:6px;font-size:11px}
+.phone #ridePad button{width:46px;height:46px;padding:0;flex:none}
+.phone #ridePad:not([hidden]){display:flex;left:var(--l);bottom:calc(var(--b) + 57px);transform:none}
+.phone #ridePrompt:not([hidden]){bottom:calc(var(--b) + 3px);max-width:calc(var(--room) - 218px)}
+.phone body:has(#journeyBar:not([hidden])) #ridePrompt:not([hidden]){bottom:calc(var(--b) + 57px)}
+.phone body:has(#ridePad:not([hidden])) #ridePrompt:not([hidden]){left:auto;right:var(--r);transform:none;max-width:calc(var(--room) - 248px)}
+.phone #ridePrompt strong{font-size:13px}
+.phone #floodNotice{top:var(--panel-y);font-size:11px}
+.phone .travelling #floodNotice{top:calc(var(--t) + 44px)}

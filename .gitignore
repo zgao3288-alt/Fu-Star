@@ -1,0 +1,17 @@
+# 系统与临时文件
+Thumbs.db
+.DS_Store
+desktop.ini
+*.bak
+*.part
+*~
+
+# 视频素材未纳入本仓库（体积与授权原因）
+Qishan-media/
+*.mp4
+
+# 开发辅助目录与脚本不随仓库发布
+preview/
+tools/
+codex-skill/
+*.cmd
